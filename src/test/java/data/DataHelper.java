@@ -3,7 +3,7 @@ package data;
 public class DataHelper {
 
     public static AuthInfo getAuthInfo() {
-        return new AuthInfo("vasy", "qwerty123");
+        return new AuthInfo("vasya", "qwerty123");
     }
 
     public static VerificationCode getVerificationCode() {

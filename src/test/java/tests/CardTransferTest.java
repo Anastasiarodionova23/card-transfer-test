@@ -29,7 +29,7 @@ public class CardTransferTest {
     @BeforeEach
     void setUp() {
         // Открываем страницу логина
-        loginPage = open("http://localhost:8080", LoginPage.class);
+        loginPage = open("http://localhost:9999", LoginPage.class);
         // Логинимся
         var verificationPage = loginPage.validLogin(authInfo.getLogin(), authInfo.getPassword());
         // Проходим верификацию
@@ -45,26 +45,47 @@ public class CardTransferTest {
     @Test
     @DisplayName("Должен переводить средства между своими картами")
     void shouldTransferMoneyBetweenOwnCards() {
+        System.out.println("========== ТЕСТ ПЕРЕВОДА ==========");
+
         // Получаем начальные балансы
         int firstCardBalance = dashboardPage.getCardBalance(firstCard.getLastDigits());
+        System.out.println("Начальный баланс первой карты (0001): " + firstCardBalance);
+
         int secondCardBalance = dashboardPage.getCardBalance(secondCard.getLastDigits());
+        System.out.println("Начальный баланс второй карты (0002): " + secondCardBalance);
 
         // Сумма перевода
         int transferAmount = 1000;
+        System.out.println("Сумма перевода: " + transferAmount);
 
         // Выбираем первую карту для пополнения
+        System.out.println("Выбираем карту 0001 для пополнения");
         var transferPage = dashboardPage.selectCardToTopUp(firstCard.getLastDigits());
 
         // Выполняем перевод со второй карты на первую
+        System.out.println("Переводим " + transferAmount + " с карты " + secondCard.getCardNumber());
         dashboardPage = transferPage.transfer(secondCard.getCardNumber(), transferAmount);
 
         // Проверяем новые балансы
         int newFirstCardBalance = dashboardPage.getCardBalance(firstCard.getLastDigits());
+        System.out.println("Новый баланс первой карты (0001): " + newFirstCardBalance);
+
         int newSecondCardBalance = dashboardPage.getCardBalance(secondCard.getLastDigits());
+        System.out.println("Новый баланс второй карты (0002): " + newSecondCardBalance);
+
+        System.out.println("Ожидаемый баланс первой карты: " + (firstCardBalance + transferAmount));
+        System.out.println("Фактический баланс первой карты: " + newFirstCardBalance);
+        System.out.println("Разница: " + (newFirstCardBalance - (firstCardBalance + transferAmount)));
+
+        System.out.println("Ожидаемый баланс второй карты: " + (secondCardBalance - transferAmount));
+        System.out.println("Фактический баланс второй карты: " + newSecondCardBalance);
+        System.out.println("Разница: " + ((secondCardBalance - transferAmount) - newSecondCardBalance));
 
         // Проверяем, что балансы изменились правильно
-        assertEquals(firstCardBalance + transferAmount, newFirstCardBalance);
-        assertEquals(secondCardBalance - transferAmount, newSecondCardBalance);
+        assertEquals(firstCardBalance + transferAmount, newFirstCardBalance,
+                "Баланс первой карты должен увеличиться на сумму перевода");
+        assertEquals(secondCardBalance - transferAmount, newSecondCardBalance,
+                "Баланс второй карты должен уменьшиться на сумму перевода");
     }
 
     @Test

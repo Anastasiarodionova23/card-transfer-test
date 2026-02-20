@@ -20,13 +20,15 @@ public class DashboardPage {
 
     public int getCardBalance(String cardNumberLastDigits) {
         SelenideElement card = cards.findBy(text(cardNumberLastDigits));
-        String text = card.getText();
-        // Пример: "**** **** **** 0001, баланс 9900 р."
-        String balanceText = text
-                .split(",")[1]
-                .replace("баланс", "")
-                .replace("р.", "")
-                .trim();
+        String cardText = card.getText();
+        System.out.println("===== Текст карты =====");
+        System.out.println(cardText);
+        System.out.println("===================");
+
+        String balancePart = cardText.split("баланс:")[1];
+        String balanceText = balancePart.replaceAll("[^0-9]", "");
+
+        System.out.println("Обработанный текст: " + balanceText + "'");
         return Integer.parseInt(balanceText);
     }
 
