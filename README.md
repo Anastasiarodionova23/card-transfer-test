@@ -1,6 +1,6 @@
 # Card Transfer Tests
 
-[![CI](https://github.com/ВАШ-ЛОГИН/card-transfer-test/actions/workflows/ci.yml/badge.svg)](https://github.com/ВАШ-ЛОГИН/card-transfer-test/actions/workflows/ci.yml)
+[![CI](https://github.com/Anastasiarodionova23/card-transfer-test/actions/workflows/gradle.yml/badge.svg)](https://github.com/Anastasiarodionova23/card-transfer-test/actions/workflows/gradle.yml)
 
 ## Описание
 Автотесты для функции перевода с карты на карту в приложении app-ibank.
